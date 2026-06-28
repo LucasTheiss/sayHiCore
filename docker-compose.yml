@@ -1,0 +1,101 @@
+version: "3.9"
+
+services:
+  # ---------- PostgreSQL Principal ----------
+  postgres-primary:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: sayhi
+      POSTGRES_PASSWORD: sayhi_dev
+      POSTGRES_DB: sayhi_primary
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata_primary:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sayhi -d sayhi_primary"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ---------- PostgreSQL Operacional ----------
+  postgres-operational:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: sayhi
+      POSTGRES_PASSWORD: sayhi_dev
+      POSTGRES_DB: sayhi_operational
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata_operational:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sayhi -d sayhi_operational"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ---------- Redis ----------
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ---------- FastAPI ----------
+  api:
+    build: .
+    command: uvicorn app.entrypoint.main:app --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL_PRIMARY: postgresql+asyncpg://sayhi:sayhi_dev@postgres-primary:5432/sayhi_primary
+      DATABASE_URL_OPERATIONAL: postgresql+asyncpg://sayhi:sayhi_dev@postgres-operational:5432/sayhi_operational
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+    volumes:
+      - .:/app_code
+    depends_on:
+      postgres-primary:
+        condition: service_healthy
+      postgres-operational:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # ---------- Celery Worker ----------
+  worker:
+    build: .
+    command: celery -A app.application.celery:celery_app worker --loglevel=info --concurrency=2
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL_PRIMARY: postgresql+asyncpg://sayhi:sayhi_dev@postgres-primary:5432/sayhi_primary
+      DATABASE_URL_OPERATIONAL: postgresql+asyncpg://sayhi:sayhi_dev@postgres-operational:5432/sayhi_operational
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+    volumes:
+      - .:/app_code
+    depends_on:
+      postgres-primary:
+        condition: service_healthy
+      postgres-operational:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  pgdata_primary:
+  pgdata_operational:
+  redisdata:

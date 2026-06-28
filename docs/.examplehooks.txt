@@ -1,0 +1,157 @@
+Kommo (Exemplo de cliente Movemedical)
+[
+  {
+    "headers": {
+      "host": "iatemarine-n8n.hqyhhs.easypanel.host",
+      "user-agent": "amoCRM-Webhooks/3.0",
+      "content-length": "999",
+      "accept-encoding": "gzip",
+      "content-type": "application/x-www-form-urlencoded",
+      "x-amocrm-requestid": "52e17174-6572-4b9d-a392-6acf24d06e3a",
+      "x-forwarded-for": "142.0.207.172",
+      "x-forwarded-host": "iatemarine-n8n.hqyhhs.easypanel.host",
+      "x-forwarded-port": "443",
+      "x-forwarded-proto": "https",
+      "x-forwarded-server": "db022d4d91a5",
+      "x-real-ip": "142.0.207.172"
+    },
+    "params": {},
+    "query": {},
+    "body": {
+      "account[subdomain]": "movemedical",
+      "account[id]": "36204735",
+      "account[_links][self]": "https://movemedical.amocrm.com",
+      "message[add][0][id]": "4f75309e-59b7-4b36-9a4d-1aa732c30f1a",
+      "message[add][0][chat_id]": "d3480531-e895-4da0-94fc-2e5c72f63244",
+      "message[add][0][talk_id]": "108",
+      "message[add][0][contact_id]": "46730370",
+      "message[add][0][text]": "me passe opção do curso presencial",
+      "message[add][0][created_at]": "1782219774",
+      "message[add][0][message_type]": "text",
+      "message[add][0][element_type]": "2",
+      "message[add][0][entity_type]": "lead",
+      "message[add][0][element_id]": "50185888",
+      "message[add][0][entity_id]": "50185888",
+      "message[add][0][type]": "incoming",
+      "message[add][0][author][id]": "543c7f93-e655-444e-987c-39804956b048",
+      "message[add][0][author][type]": "external",
+      "message[add][0][author][name]": "Laís",
+      "message[add][0][origin]": "waba"
+    },
+    "webhookUrl": "https://iatemarine-n8n.hqyhhs.easypanel.host/webhook/kommo-webhook-entrada",
+    "executionMode": "production"
+  }
+]
+
+Evolution API (Exemplo de cliente Iate Marine)
+
+[
+  {
+    "headers": {
+      "host": "iatemarine-n8n.hqyhhs.easypanel.host",
+      "user-agent": "axios/1.13.2",
+      "content-length": "1358",
+      "accept": "application/json, text/plain, */*",
+      "accept-encoding": "gzip, compress, deflate, br",
+      "content-type": "application/json",
+      "x-forwarded-for": "172.18.0.1",
+      "x-forwarded-host": "iatemarine-n8n.hqyhhs.easypanel.host",
+      "x-forwarded-port": "443",
+      "x-forwarded-proto": "https",
+      "x-forwarded-server": "db022d4d91a5",
+      "x-real-ip": "172.18.0.1"
+    },
+    "params": {},
+    "query": {},
+    "body": {
+      "event": "messages.upsert",
+      "instance": "iatemarinesdr",
+      "data": {
+        "key": {
+          "remoteJid": "554198875687@s.whatsapp.net",
+          "remoteJidAlt": "554198875687@s.whatsapp.net",
+          "fromMe": false,
+          "id": "AC58ED576C82AC8B1F42829FFADBA700",
+          "participant": "",
+          "addressingMode": "lid"
+        },
+        "pushName": "Dimingos",
+        "status": "DELIVERY_ACK",
+        "message": {
+          "conversation": "Não. Ainda não.",
+          "messageContextInfo": {
+            "threadId": [],
+            "deviceListMetadata": {
+              "senderKeyIndexes": [],
+              "recipientKeyIndexes": [],
+              "receiverAccountType": 1,
+              "recipientKeyHash": {
+                "0": 171,
+                "1": 250,
+                "2": 211,
+                "3": 186,
+                "4": 38,
+                "5": 7,
+                "6": 21,
+                "7": 35,
+                "8": 130,
+                "9": 167
+              },
+              "recipientTimestamp": {
+                "low": 1781192000,
+                "high": 0,
+                "unsigned": true
+              }
+            },
+            "deviceListMetadataVersion": 2,
+            "messageSecret": {
+              "0": 156,
+              "1": 127,
+              "2": 196,
+              "3": 203,
+              "4": 101,
+              "5": 160,
+              "6": 157,
+              "7": 146,
+              "8": 4,
+              "9": 57,
+              "10": 5,
+              "11": 42,
+              "12": 219,
+              "13": 221,
+              "14": 208,
+              "15": 207,
+              "16": 97,
+              "17": 173,
+              "18": 212,
+              "19": 71,
+              "20": 15,
+              "21": 181,
+              "22": 200,
+              "23": 232,
+              "24": 92,
+              "25": 95,
+              "26": 163,
+              "27": 93,
+              "28": 34,
+              "29": 164,
+              "30": 59,
+              "31": 107
+            }
+          }
+        },
+        "messageType": "conversation",
+        "messageTimestamp": 1782265409,
+        "instanceId": "40c6f918-944a-4323-8031-85186f0e9b84",
+        "source": "android"
+      },
+      "destination": "https://iatemarine-n8n.hqyhhs.easypanel.host/webhook/iatemarinesdr",
+      "date_time": "2026-06-23T22:43:29.450Z",
+      "sender": "554792906798@s.whatsapp.net",
+      "server_url": "https://iatemarine-evolution-api.hqyhhs.easypanel.host",
+      "apikey": "2778CACBAEE9-4C14-B692-026A9C02AF76"
+    },
+    "webhookUrl": "https://iatemarine-n8n.hqyhhs.easypanel.host/webhook/iatemarinesdr",
+    "executionMode": "production"
+  }
+]
